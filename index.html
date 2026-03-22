@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dil Drop — Drop a Heart. Deliver a Feeling.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M14 24S4 17.5 4 11a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 13-10 13z" fill="#C0396B"/>
+      <circle cx="14" cy="26.5" r="2.5" fill="#FF7BAC"/>
+    </svg>
+    <span>Dil Drop</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a class="nav-link" onclick="showPage('home')">Home</a>
+    <a class="nav-link" onclick="showPage('cards')">Cards</a>
+    <a class="nav-link" onclick="showPage('qr')">QR Magic</a>
+    <a class="nav-link" onclick="showPage('gifts')">Gifts</a>
+    <a class="nav-link" onclick="showPage('likes')">
+      Liked
+      <span class="badge" id="likesBadge">0</span>
+    </a>
+    <a class="nav-link" onclick="showPage('cart')">
+      Cart
+      <span class="badge cart-badge" id="cartBadge">0</span>
+    </a>
+    <a class="nav-link nav-cta" onclick="showPage('buy')">Buy Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════
+     PAGE: HOME
+═══════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-blobs">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div id="floatingHearts"></div>
+    <div class="hero-text">
+      <span class="pill au d1">✦ World's first QR surprise box</span>
+      <h1 class="au d2">Drop a heart.<br/><em>Deliver a feeling.</em></h1>
+      <p class="au d3">A handcrafted surprise box with cute gifts, a personal card and a secret QR code that opens a private mini website built just for them.</p>
+      <div class="hero-btns au d4">
+        <button class="btn-pink" onclick="showPage('buy')">Send a Surprise 💝</button>
+        <button class="btn-outline" onclick="showPage('cards')">Browse Cards</button>
+      </div>
+      <div class="hero-stats au d5">
+        <div class="stat"><b>₹149</b><span>starting price</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><b>6+</b><span>occasions</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><b>QR</b><span>magic inside</span></div>
+      </div>
+    </div>
+    <div class="hero-visual au d3">
+      <div class="box3d">
+        <div class="box-lid">
+          <div class="rib-h"></div><div class="rib-v"></div>
+          <div class="bow"><div class="bow-l"></div><div class="bow-r"></div></div>
+        </div>
+        <div class="box-body">
+          <div class="box-item">🌸</div>
+          <div class="box-item">🍫</div>
+          <div class="box-item">🎨</div>
+          <div class="box-qr">
+            <div class="qr-mini">
+              <div class="qr-cell d"></div><div class="qr-cell d"></div><div class="qr-cell d"></div>
+              <div class="qr-cell d"></div><div class="qr-cell l"></div><div class="qr-cell d"></div>
+              <div class="qr-cell d"></div><div class="qr-cell d"></div><div class="qr-cell d"></div>
+            </div>
+            <span>Scan me ↑</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-mockup">
+        <div class="phone-body">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="screen-name" id="screenName">Happy Birthday<br/><em>Priya ✨</em></div>
+            <div class="screen-photos">
+              <div class="sp sp1"></div><div class="sp sp2"></div><div class="sp sp3"></div>
+            </div>
+            <div class="screen-msg">"You mean the world to me..."</div>
+            <div class="screen-btn">🎙 Play voice</div>
+          </div>
+        </div>
+        <div class="ping"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec white">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">Why Dil Drop?</span>
+        <h2>Not just a gift. A whole experience.</h2>
+        <p>Everything your feelings need — in one beautiful box</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card rv"><div class="fi">💝</div><h3>Physical + Digital</h3><p>A real handcrafted box PLUS a private mini website that lives on their phone forever.</p></div>
+        <div class="feature-card rv"><div class="fi">🗣️</div><h3>Marathi & Hindi first</h3><p>Cards in Marathi calligraphy. Order in your language. No English needed at all.</p></div>
+        <div class="feature-card rv"><div class="fi">🎮</div><h3>Interactive QR website</h3><p>Quiz game, voice message, animated name, countdown timer — all inside one QR scan.</p></div>
+        <div class="feature-card rv"><div class="fi">📍</div><h3>Same-day local delivery</h3><p>In Chikhli and Buldhana district — delivered same day. Pan-India via India Post.</p></div>
+        <div class="feature-card rv"><div class="fi">💬</div><h3>Reaction video button</h3><p>Receiver records and sends you their reaction video — a two-way emotional moment.</p></div>
+        <div class="feature-card rv"><div class="fi">💰</div><h3>Starts at just ₹149</h3><p>More features than any ₹1000+ gifting website. Made locally, priced for everyone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OCCASIONS QUICK -->
+  <section class="sec cream">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill">For every feeling</span>
+        <h2>Every occasion, one box</h2>
+      </div>
+      <div class="occ-strip">
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>🎂</span>Birthday</div>
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>🕊</span>Sorry</div>
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>💍</span>Wedding</div>
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>🙏</span>Thank You</div>
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>🌙</span>Miss You</div>
+        <div class="occ-chip rv" onclick="showPage('buy')"><span>🌻</span>Get Well</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="container" style="text-align:center">
+      <h2 style="color:#fff;font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.8rem">Ready to make someone's day?</h2>
+      <p style="color:#C9A8B8;margin-bottom:2rem">Place your order now — we will WhatsApp you within 2 hours</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-pink" onclick="showPage('buy')">Order a Dil Drop Box 💝</button>
+        <a href="https://wa.me/919028582201?text=Hi! I want to know more about Dil Drop" target="_blank" class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: CARDS
+═══════════════════════════ -->
+<div class="page" id="page-cards">
+  <div class="page-hero">
+    <span class="pill light au d1">Our card collection</span>
+    <h1 class="au d2">Beautiful cards for every feeling</h1>
+    <p class="au d3">Every card is printed with Marathi calligraphy and includes a secret QR code on the back</p>
+  </div>
+  <section class="sec white">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="fbtn active" onclick="filterCards('all',this)">All</button>
+        <button class="fbtn" onclick="filterCards('birthday',this)">Birthday</button>
+        <button class="fbtn" onclick="filterCards('sorry',this)">Sorry</button>
+        <button class="fbtn" onclick="filterCards('wedding',this)">Wedding</button>
+        <button class="fbtn" onclick="filterCards('thankyou',this)">Thank You</button>
+        <button class="fbtn" onclick="filterCards('missyou',this)">Miss You</button>
+      </div>
+      <div class="products-grid" id="cardsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: QR MAGIC
+═══════════════════════════ -->
+<div class="page" id="page-qr">
+  <div class="page-hero">
+    <span class="pill light au d1">Exclusive feature</span>
+    <h1 class="au d2">The QR surprise mini website</h1>
+    <p class="au d3">Scan the QR on the card — a private animated website opens just for them. No app needed.</p>
+  </div>
+  <section class="sec white">
+    <div class="container">
+      <div class="qr-showcase">
+        <div class="qr-features-list">
+          <div class="qr-feat rv">
+            <div class="qf-icon">✨</div>
+            <div><h4>Animated name reveal</h4><p>Their name appears letter by letter with sparkle effect and soft music the moment the page opens.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">📸</div>
+            <div><h4>Photo memory gallery</h4><p>Up to 10 swipeable photos with captions. A private album created just for them.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">🎙</div>
+            <div><h4>Voice message <span class="new-tag">Unique</span></h4><p>Record up to 60 seconds. Your voice plays directly inside their private page.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">⏳</div>
+            <div><h4>Countdown timer <span class="new-tag">Unique</span></h4><p>A live countdown to their birthday or anniversary — still counting every time they visit.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">🎮</div>
+            <div><h4>Custom quiz game <span class="new-tag">Unique</span></h4><p>"How well do you know me?" — 5 fun questions you set. They play and share their score.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">💬</div>
+            <div><h4>Reaction video button <span class="new-tag">Unique</span></h4><p>They record a 10-second reaction video and you get notified instantly.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">🔒</div>
+            <div><h4>Password protection</h4><p>Set a secret password — only the right person can open the page.</p></div>
+          </div>
+          <div class="qr-feat rv">
+            <div class="qf-icon">♾</div>
+            <div><h4>Free 7 days / Paid forever</h4><p>Free tier expires in 7 days. Paid tiers keep the mini website alive as a memory capsule forever.</p></div>
+          </div>
+        </div>
+        <div class="big-phone rv">
+          <div class="big-phone-body">
+            <div class="big-notch"></div>
+            <div class="big-screen">
+              <div class="bs-logo">💝 Dil Drop</div>
+              <div class="bs-name">Happy Birthday<br/><em>Priya 🎂</em></div>
+              <div class="bs-photos">
+                <div class="bsp b1"></div><div class="bsp b2"></div>
+              </div>
+              <div class="bs-msg">"You've been my best friend for 6 years. Here's to many more..."</div>
+              <div class="bs-btns">
+                <div class="bs-btn voice">🎙 Voice</div>
+                <div class="bs-btn quiz">🎮 Quiz</div>
+              </div>
+              <div class="bs-timer">🎂 In 2 days — your birthday!</div>
+              <div class="bs-react">💬 Send your reaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem">
+        <button class="btn-pink" onclick="showPage('buy')">Get QR surprise box 💝</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: GIFTS
+═══════════════════════════ -->
+<div class="page" id="page-gifts">
+  <div class="page-hero">
+    <span class="pill light au d1">Inside the box</span>
+    <h1 class="au d2">Cute gifts handpicked for you</h1>
+    <p class="au d3">All sourced locally in Chikhli and Buldhana — fresh and handpicked every single order</p>
+  </div>
+  <section class="sec white">
+    <div class="container">
+      <div class="products-grid" id="giftsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: LIKES
+═══════════════════════════ -->
+<div class="page" id="page-likes">
+  <div class="page-hero">
+    <span class="pill light au d1">Your wishlist</span>
+    <h1 class="au d2">Items you loved ❤️</h1>
+    <p class="au d3">Everything you hearted — saved right here</p>
+  </div>
+  <section class="sec white">
+    <div class="container">
+      <div class="products-grid" id="likesGrid"></div>
+      <div class="empty-state" id="likesEmpty">
+        <div class="empty-icon">💔</div>
+        <h3>No liked items yet</h3>
+        <p>Browse our cards and gifts and tap the heart to save your favourites here</p>
+        <button class="btn-pink" onclick="showPage('cards')">Browse Cards</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: CART
+═══════════════════════════ -->
+<div class="page" id="page-cart">
+  <div class="page-hero">
+    <span class="pill light au d1">Your cart</span>
+    <h1 class="au d2">Ready to order? 🛍️</h1>
+    <p class="au d3">Review your items before placing your surprise box order</p>
+  </div>
+  <section class="sec white">
+    <div class="container">
+      <div class="cart-wrap">
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-empty" id="cartEmpty">
+          <div class="empty-icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Add cards and gifts to your cart to build your perfect surprise box</p>
+          <button class="btn-pink" onclick="showPage('cards')">Browse Cards</button>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display:none">
+          <div class="summary-box">
+            <h3>Order summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+            <div class="summary-row"><span>Local delivery (Chikhli)</span><span style="color:#1A7A4A">Free</span></div>
+            <div class="summary-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+            <button class="btn-pink btn-full" onclick="showPage('buy')">Proceed to Order 💝</button>
+            <button class="btn-outline btn-full" style="margin-top:.5rem" onclick="clearCart()">Clear Cart</button>
+            <p style="font-size:.78rem;color:#8B7080;text-align:center;margin-top:.8rem">Payment via UPI after WhatsApp confirmation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: BUY
+═══════════════════════════ -->
+<div class="page" id="page-buy">
+  <div class="page-hero">
+    <span class="pill light au d1">Place your order</span>
+    <h1 class="au d2">Send someone a Dil Drop 💝</h1>
+    <p class="au d3">Fill the form — we'll WhatsApp you to confirm within 2 hours</p>
+  </div>
+  <section class="sec" style="background:var(--dark);padding:5rem 0">
+    <div class="container">
+
+      <!-- TIERS -->
+      <div style="margin-bottom:3rem">
+        <h3 style="color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.2rem;text-align:center">Choose your box tier</h3>
+        <div class="tier-row">
+          <div class="tier-card" onclick="selectTier('149','Chhota Dil',this)">
+            <div class="tier-emoji">🌷</div>
+            <div class="tier-name">Chhota Dil</div>
+            <div class="tier-price">₹149</div>
+            <ul class="tier-list">
+              <li>✓ Printed card + QR</li>
+              <li>✓ 2 chocolates / mithai</li>
+              <li>✓ Dried flower petals</li>
+              <li>✓ Mini website — 7 days</li>
+            </ul>
+          </div>
+          <div class="tier-card popular" onclick="selectTier('249','Dil Se Box',this)">
+            <div class="tier-pop">♥ Most loved</div>
+            <div class="tier-emoji">💝</div>
+            <div class="tier-name">Dil Se Box</div>
+            <div class="tier-price">₹249</div>
+            <ul class="tier-list">
+              <li>✓ Everything in Chhota Dil</li>
+              <li>✓ 1 cute gift (puzzle/clay)</li>
+              <li>✓ Voice message in QR</li>
+              <li>✓ Mini website — 30 days</li>
+            </ul>
+          </div>
+          <div class="tier-card" onclick="selectTier('399','Yaadein Box',this)">
+            <div class="tier-emoji">👑</div>
+            <div class="tier-name">Yaadein Box</div>
+            <div class="tier-price">₹399</div>
+            <ul class="tier-list">
+              <li>✓ Everything in Dil Se</li>
+              <li>✓ 2 cute gifts of choice</li>
+              <li>✓ Video + reaction button</li>
+              <li>✓ Mini website — forever</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="buy-wrap">
+        <div class="buy-form">
+          <h3 style="color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem">Your order details</h3>
+          <form id="buyForm" onsubmit="submitBuy(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your name *</label>
+                <input type="text" id="sName" placeholder="Your full name" required/>
+              </div>
+              <div class="form-group">
+                <label>Receiver's name *</label>
+                <input type="text" id="rName" placeholder="Who is this for?" required/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Occasion *</label>
+                <select id="occasion" required>
+                  <option value="">Select occasion</option>
+                  <option>Birthday</option>
+                  <option>Sorry / Apology</option>
+                  <option>Wedding / Engagement</option>
+                  <option>Thank You</option>
+                  <option>Miss You</option>
+                  <option>Get Well Soon</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Box tier *</label>
+                <select id="tierSelect" required onchange="syncTierSelect()">
+                  <option value="">Select box</option>
+                  <option value="149">Chhota Dil — ₹149</option>
+                  <option value="249">Dil Se Box — ₹249</option>
+                  <option value="399">Yaadein Box — ₹399</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Your personal message *</label>
+              <textarea id="msgText" rows="4" placeholder="Write in Hindi, Marathi or English...&#10;Example: 'Tum meri zindagi ki sabse khaas insaan ho. Happy Birthday!'" required maxlength="300"></textarea>
+              <div class="char-count" id="charCount">0 / 300</div>
+            </div>
+            <div class="form-group">
+              <label>Delivery address *</label>
+              <input type="text" id="address" placeholder="Full address with pin code" required/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>WhatsApp number *</label>
+                <input type="tel" id="phone" placeholder="10-digit number" maxlength="10" required/>
+              </div>
+              <div class="form-group">
+                <label>Preferred delivery date</label>
+                <input type="date" id="delivDate"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Card language</label>
+              <div class="radio-row">
+                <label class="rl"><input type="radio" name="lang" value="Marathi" checked/> Marathi</label>
+                <label class="rl"><input type="radio" name="lang" value="Hindi"/> Hindi</label>
+                <label class="rl"><input type="radio" name="lang" value="English"/> English</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Gift preference (Dil Se & Yaadein only)</label>
+              <select id="giftPref">
+                <option>We'll choose the best for your occasion</option>
+                <option>Mini block puzzle</option>
+                <option>Clay mini kit</option>
+                <option>Tiny watercolor painting</option>
+                <option>Handmade bookmark</option>
+                <option>Surprise me!</option>
+              </select>
+            </div>
+            <div class="price-summary" id="priceSummary" style="display:none">
+              <div class="ps-row"><span>Box price</span><span id="psPrice">₹0</span></div>
+              <div class="ps-row"><span>Local delivery (Chikhli)</span><span style="color:#6EE9A0">Free</span></div>
+              <div class="ps-row ps-total"><span>Total</span><span id="psTotal">₹0</span></div>
+            </div>
+            <button type="submit" class="btn-pink btn-full" style="font-size:1rem;padding:1rem">
+              Send Order on WhatsApp 💬
+            </button>
+            <p style="font-size:.78rem;color:rgba(255,255,255,.4);text-align:center;margin-top:.8rem;line-height:1.6">We'll WhatsApp you within 2 hours to confirm.<br/>Payment via UPI after confirmation — dildrop@okaxis</p>
+          </form>
+        </div>
+
+        <div class="buy-sidebar">
+          <div class="sb-card">
+            <h4>Why Dil Drop? 💝</h4>
+            <div class="sb-row"><div class="sb-dot"></div><p>QR code opens a private mini website unique to your receiver</p></div>
+            <div class="sb-row"><div class="sb-dot"></div><p>Cards in Marathi calligraphy — no English needed</p></div>
+            <div class="sb-row"><div class="sb-dot"></div><p>Same-day delivery in Chikhli and Buldhana</p></div>
+            <div class="sb-row"><div class="sb-dot"></div><p>Payment only after WhatsApp confirmation — 100% safe</p></div>
+            <div class="sb-row"><div class="sb-dot"></div><p>All gifts sourced locally — fresh and handpicked</p></div>
+          </div>
+          <div class="sb-card pink-card">
+            <h4>Prefer direct WhatsApp?</h4>
+            <p>Message us directly in Marathi or Hindi — no forms needed.</p>
+            <a href="https://wa.me/919028582201?text=Hi! Mala Dil Drop cha order karayacha ahe." target="_blank" class="wa-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Chat in Marathi / Hindi
+            </a>
+          </div>
+          <div class="sb-card" style="text-align:center">
+            <h4>UPI Payment</h4>
+            <div class="upi-id">dildrop@okaxis</div>
+            <p style="font-size:.75rem;color:rgba(255,255,255,.35);margin-top:.4rem">GPay · PhonePe · Paytm · Any UPI<br/>Pay after we confirm on WhatsApp</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER (shown on all pages via JS) -->
+<footer class="footer" id="mainFooter">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M14 24S4 17.5 4 11a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 13-10 13z" fill="#FF7BAC"/><circle cx="14" cy="26" r="2" fill="#FF7BAC"/></svg>
+        Dil Drop
+      </div>
+      <p>Drop a heart. Deliver a feeling.<br/>Made with love in Chikhli, Maharashtra.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pages</h5>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('cards')">Cards</a>
+      <a onclick="showPage('qr')">QR Magic</a>
+      <a onclick="showPage('gifts')">Gifts</a>
+      <a onclick="showPage('likes')">Liked Items</a>
+      <a onclick="showPage('cart')">Cart</a>
+      <a onclick="showPage('buy')">Buy Now</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="https://wa.me/919028582201" target="_blank">📱 WhatsApp: 9028582201</a>
+      <a href="https://instagram.com/dildrop_official" target="_blank">📸 @dildrop_official</a>
+      <p style="margin-top:.4rem;font-size:.78rem;color:rgba(255,255,255,.35)">dildrop.official@gmail.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Dil Drop. Made with 💝 in Chikhli, Maharashtra</div>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/919028582201?text=Hi! I want to order a Dil Drop surprise box" target="_blank">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-emoji">💝</div>
+    <h3>Order sent!</h3>
+    <p>Thank you, <strong id="modalName"></strong>! We'll WhatsApp you on <strong id="modalPhone"></strong> within 2 hours to confirm your Dil Drop surprise box.</p>
+    <a id="modalWALink" href="#" target="_blank" class="btn-pink btn-full" style="margin-bottom:.8rem;display:block;text-align:center;text-decoration:none">Open WhatsApp to confirm 💬</a>
+    <button class="btn-outline btn-full" onclick="closeModal()">Done ✓</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
